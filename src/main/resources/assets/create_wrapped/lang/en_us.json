@@ -1,0 +1,10 @@
+{
+  "itemGroup.create_wrapped": "Create: Wrapped Food",
+  "item.create_wrapped.wrapped_chocolate": "Wrapped Chocolate Bar",
+  "item.create_wrapped.wrapped_chocolate_bar": "Wrapped Chocolate Bar",
+  "item.create_wrapped.wrapping_paper": "Wrapping Paper",
+
+  "create_wrapped.configuration.title": "Create: Wrapped Food Configs",
+  "create_wrapped.configuration.section.create_wrapped.common.toml": "Create: Wrapped Food Configs",
+  "create_wrapped.configuration.section.create_wrapped.common.toml.title": "Create: Wrapped Food Configs"
+}
