@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "create:bar_of_chocolate"
+    },
+    {
+      "item": "create_wrapped_food:wrapping_paper"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_wrapped_food:wrapped_chocolate_bar"
+    }
+  ]
+}

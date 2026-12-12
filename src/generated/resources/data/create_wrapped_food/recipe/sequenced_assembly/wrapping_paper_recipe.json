@@ -1,0 +1,77 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:paper"
+  },
+  "results": [
+    {
+      "id": "create_wrapped_food:wrapping_paper"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_wrapped_food:incomplete_wrapping_paper"
+        },
+        {
+          "item": "minecraft:honeycomb"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_wrapped_food:incomplete_wrapping_paper"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_wrapped_food:incomplete_wrapping_paper"
+        },
+        {
+          "item": "minecraft:iron_nugget"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_wrapped_food:incomplete_wrapping_paper"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_wrapped_food:incomplete_wrapping_paper"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_wrapped_food:incomplete_wrapping_paper"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_wrapped_food:incomplete_wrapping_paper"
+        },
+        {
+          "item": "minecraft:brown_dye"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_wrapped_food:incomplete_wrapping_paper"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_wrapped_food:incomplete_wrapping_paper"
+  }
+}

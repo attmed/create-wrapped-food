@@ -30,7 +30,7 @@ version="${mod_version}" #mandatory
 displayName="${mod_name}" #mandatory
 
 # A URL to query for updates for this mod. See the JSON update specification https://docs.neoforged.net/docs/misc/updatechecker/
-#updateJSONURL="https://change.me.example.invalid/updates.json" #optional
+updateJSONURL="https://raw.githubusercontent.com/attmed/create-wrapped-food/refs/heads/master/update.json"
 
 # A URL for the "homepage" for this mod, displayed in the mod UI
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
@@ -39,14 +39,14 @@ displayName="${mod_name}" #mandatory
 #logoFile="examplemod.png" #optional
 
 # A text field displayed in the mod UI
-#credits="" #optional
+credits="Simibubi and the Create team"
 
 # The authors of the mod, displayed in the mod UI (optional)
 authors="Attmed"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-An Addon Mod for Create that adds plenty of food items, wrapped to send to your friends!
+Addon mod for Create that adds plenty of food items, wrapped to send to your friends!
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

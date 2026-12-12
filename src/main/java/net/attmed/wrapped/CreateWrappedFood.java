@@ -24,7 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 @Mod(CreateWrappedFood.MODID)
 public class CreateWrappedFood {
     // Define mod id in a common place for everything to reference
-    public static final String MODID = "create_wrapped";
+    public static final String MODID = "create_wrapped_food";
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
 
@@ -32,43 +32,29 @@ public class CreateWrappedFood {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
 
-    // Creates a creative tab with the id "create_wrapped:example_tab" for the example item, that is placed after the combat tab
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.create_wrapped")) //The language key for the title of your CreativeModeTab
+    // Creates a creative tab with the id "create_wrapped:wrapped_food_tab" for the mod items
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WRAPPED_FOOD_TAB = CREATIVE_MODE_TABS.register("wrapped_food_tab", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.create_wrapped_food"))
             .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .icon(() -> ChocolateItems.WRAPPED_CHOCOLATE.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(ChocolateItems.WRAPPED_CHOCOLATE.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+
+                output.accept(ChocolateItems.WRAPPED_CHOCOLATE.get());
                 output.accept(ChocolateItems.WRAPPED_CHOCOLATE_BAR.get());
-                output.accept(ChocolateItems.WRAPPED_PAPER.get());
+                output.accept(ChocolateItems.WRAPPING_PAPER.get());
+
             }).build());
 
-    // The constructor for the mod class is the first code that is run when your mod is loaded.
-    // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
-    public CreateWrappedFood(IEventBus modEventBus, ModContainer modContainer) {
-        // Register the commonSetup method for modloading
-        modEventBus.addListener(this::commonSetup);
-        // Register the Deferred Register to the mod event bus so items get registered
-        ChocolateItems.ITEMS.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so tabs get registered
-        CREATIVE_MODE_TABS.register(modEventBus);
 
-        // Register ourselves for server and other game events we are interested in.
-        // Note that this is necessary if and only if we want *this* class (CreateWrappedFOod) to respond directly to events.
-        // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
+    public CreateWrappedFood(IEventBus modEventBus, ModContainer modContainer) {
+        modEventBus.addListener(this::commonSetup);
+        ChocolateItems.ITEMS.register(modEventBus);
+        CREATIVE_MODE_TABS.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-
-    }
-
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-
     }
 }
